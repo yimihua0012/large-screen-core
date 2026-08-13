@@ -1,0 +1,46 @@
+{
+  "name": "large-screen-core",
+  "version": "0.2.1",
+  "description": "大屏可视化核心组件库：自适应缩放容器 LargeScreen、ECharts 图表 BaseChart、面板 PanelBox、数字滚动 DynamicNumber",
+  "keywords": [
+    "large-screen",
+    "big-screen",
+    "dashboard",
+    "vue3",
+    "echarts",
+    "adaptive"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/large-screen-core.js",
+  "module": "./dist/large-screen-core.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/large-screen-core.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "echarts": "^5.5.1 || ^6.0.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "echarts": "^6.1.0",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.7",
+    "vite-plugin-dts": "^4.3.0",
+    "vue-tsc": "^2.2.0"
+  }
+}
