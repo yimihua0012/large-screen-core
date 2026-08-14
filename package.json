@@ -1,14 +1,21 @@
 {
   "name": "large-screen-core",
-  "version": "0.2.1",
-  "description": "大屏可视化核心组件库：自适应缩放容器 LargeScreen、ECharts 图表 BaseChart、面板 PanelBox、数字滚动 DynamicNumber",
+  "version": "0.2.2",
+  "description": "A Vue 3 large-screen dashboard component library: scale-to-fit viewport container plus ECharts chart, panel and animated number components. | Vue 3 大屏组件库：自适应缩放容器（等比铺满、无黑边，含最小宽高保护）与 ECharts 图表/面板/数字滚动组件，专为大屏数据看板打造。",
   "keywords": [
+    "vue3",
+    "vue-plugin",
     "large-screen",
     "big-screen",
+    "data-screen",
     "dashboard",
-    "vue3",
-    "echarts",
-    "adaptive"
+    "data-visualization",
+    "scale-to-fit",
+    "可视化大屏",
+    "数据大屏",
+    "大屏适配",
+    "自适应缩放",
+    "大屏组件"
   ],
   "license": "MIT",
   "type": "module",

@@ -13,6 +13,8 @@ interface Props {
   decimals?: number
   /** 千分位分隔符 */
   separator?: boolean
+  /** 千分位分隔字符，空字符串时不分隔 */
+  separatorChar?: string
   /** 前缀 */
   prefix?: string
   /** 后缀 */
@@ -29,6 +31,7 @@ const props = withDefaults(defineProps<Props>(), {
   easing: 'easeOutExpo',
   decimals: 0,
   separator: true,
+  separatorChar: ',',
   prefix: '',
   suffix: '',
   autoStart: true,
@@ -104,7 +107,7 @@ const formatted = computed(() => {
   const dotIndex = fixed.indexOf('.')
   const intPart = dotIndex === -1 ? fixed : fixed.slice(0, dotIndex)
   const decPart = dotIndex === -1 ? '' : fixed.slice(dotIndex)
-  const intStr = props.separator ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : intPart
+  const intStr = props.separator && props.separatorChar ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, props.separatorChar) : intPart
   return `${props.prefix}${intStr}${decPart}${props.suffix}`
 })
 </script>

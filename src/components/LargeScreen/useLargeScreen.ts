@@ -1,7 +1,7 @@
 import { onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 
 /** 缩放模式 */
-export type ScaleMode = 'fit' | 'cover' | 'stretch'
+export type ScaleMode = 'fit' | 'cover' | 'stretch' | 'exact'
 
 export interface ScaleInfo {
   /** X 轴缩放比例 */
@@ -16,6 +16,8 @@ export interface ScaleInfo {
   offsetX: number
   /** 居中偏移 Y（黑边场景） */
   offsetY: number
+  /** 缩放单值 */
+  scale: number
 }
 
 export interface UseLargeScreenOptions {
@@ -57,6 +59,7 @@ export function computeScale(
   let scaleY = ratioY
   let offsetX = 0
   let offsetY = 0
+  let scale = 1
 
   switch (mode) {
     case 'fit':
@@ -64,17 +67,28 @@ export function computeScale(
       scaleX = scaleY = Math.min(ratioX, ratioY)
       offsetX = (safeW - designWidth * scaleX) / 2
       offsetY = (safeH - designHeight * scaleY) / 2
+      scale = scaleX
       break
     case 'cover':
       // 等比缩放铺满，超出部分裁剪
       scaleX = scaleY = Math.max(ratioX, ratioY)
       offsetX = (safeW - designWidth * scaleX) / 2
       offsetY = (safeH - designHeight * scaleY) / 2
+      scale = scaleX
       break
     case 'stretch':
       // 拉伸铺满，不保持比例
       offsetX = 0
       offsetY = 0
+      scale = 1
+      break
+    case 'exact':
+      // 原图 1:1，不缩放、不偏移
+      scaleX = 1
+      scaleY = 1
+      offsetX = 0
+      offsetY = 0
+      scale = 1
       break
   }
 
@@ -84,7 +98,8 @@ export function computeScale(
     width: designWidth * scaleX,
     height: designHeight * scaleY,
     offsetX,
-    offsetY
+    offsetY,
+    scale
   }
 }
 
